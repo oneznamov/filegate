@@ -1,0 +1,27 @@
+# Monthly sales of a grocery chain: one file per month.
+[file]
+key = ["outlet_code", "sku_code"]
+period = "period"
+min_rows = 100
+
+[columns.period]
+type = "date"
+
+[columns.outlet_code]
+pattern = '\d{2}-\d{3}'
+
+[columns.sku_code]
+reference = "ref_sku.csv:sku_code"
+
+[columns.units]
+type = "integer"
+min = 1
+
+[columns.value]
+type = "decimal"
+min = 0
+
+# Warn when a total moves by more than this many percent.
+[drift]
+rows = 20
+value = 40
